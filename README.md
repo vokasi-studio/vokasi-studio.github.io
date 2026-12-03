@@ -1,6 +1,8 @@
 # vokasi-studio.github.io
 
-Vokasi Studio site — I make games & apps. Sometimes I don't.
+Vokasi Studio site
+
+I make games & apps. Sometimes I don't.<br>
 Ink, pixels and bad ideas ｜ 墨とピクセルとバカなアイデア
 
 **Live:** https://vokasi-studio.github.io
