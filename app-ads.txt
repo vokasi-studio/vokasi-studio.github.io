@@ -5491,3 +5491,4 @@ triplelift.com, 14858, RESELLER, 6c33edb13117fd86
 newtonsmobi.com, 6aa7783282d8f1ca, RESELLER
 smartadserver.com, 5791, RESELLER, 060d053dcf45cbf3
 sharethrough.com, 5791, RESELLER, 060d053dcf45cbf3
+bigo.sg, 23174729, DIRECT
