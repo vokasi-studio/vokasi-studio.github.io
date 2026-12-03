@@ -1,6 +1,16 @@
 # vokasi-studio.github.io
 
-Vokasi Studio — ink, pixels and bad ideas. 墨とピクセルとバカなアイデア
+Vokasi Studio site — I make games & apps. Sometimes I don't.
+Ink, pixels and bad ideas ｜ 墨とピクセルとバカなアイデア
 
-Studio site: app-ads.txt, privacy policies and game pages.
-https://vokasi-studio.github.io
+**Live:** https://vokasi-studio.github.io
+
+## What's here
+
+| Path | What |
+|---|---|
+| `index.html` | Studio page: Kasi Cam, SUPER STORM, links |
+| `img/`, `hero.jpg`, `logo.png`, `og.jpg`, `favicon.png` | Site images |
+| `kasi-cam/privacy/` | Kasi Cam privacy policy |
+| `app-ads.txt` | Authorized ad sellers (for ad networks) |
+| `google*.html` | Google Search Console verification — do not delete |

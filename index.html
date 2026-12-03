@@ -4,56 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vokasi Studio</title>
-<meta name="description" content="Vokasi Studio — ink, pixels and bad ideas. Indie games and apps.">
+<meta name="description" content="I make games & apps. Sometimes I don't. Ink, pixels and bad ideas — Kasi Cam, SUPER STORM.">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:title" content="Vokasi Studio">
+<meta property="og:description" content="I make games & apps. Sometimes I don't.">
+<meta property="og:image" content="https://vokasi-studio.github.io/og.jpg">
+<meta property="og:url" content="https://vokasi-studio.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
 <style>
-  :root { --bg:#16130f; --fg:#f2ece4; --dim:#9a9086; --line:#3a332b; --red:#e0483e; --amber:#f2b33d; }
+  :root { --bg:#000; --fg:#f2ece4; --dim:#8e8780; --line:#262321; --red:#e30613; --pink:#ffb2b4; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
-         background:var(--bg); color:var(--fg); font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         padding:48px 24px; text-align:center; }
-  .logo { width:180px; height:180px; border-radius:50%; background:#fff; object-fit:contain; padding:12px; }
-  h1 { margin-top:28px; font-size:28px; letter-spacing:.08em; text-transform:uppercase; }
-  /* Слоган: EN и JP — каждый целиком; на узком экране JP уходит на свою строку, без обрезки */
-  .tag { margin-top:10px; color:var(--dim); font-size:16px; line-height:1.5; }
-  .tag span { display:inline-block; white-space:nowrap; }
-  .tag .sep { margin:0 6px; }
-  .tag .jp { color:var(--red); }
-  @media (max-width:520px) { .tag .sep { display:none; } .tag span { display:block; } }
-  .apps { margin-top:40px; display:flex; flex-direction:column; gap:12px; width:100%; max-width:380px; }
-  .app { padding:16px 18px; border:1px solid var(--line); border-radius:14px; }
-  .app b { display:block; }
-  .app small { display:block; color:var(--dim); font-size:12px; margin-top:2px; }
-  .stores { display:flex; gap:8px; margin-top:12px; }
-  .stores a, .stores span { flex:1; padding:9px 10px; border:1px solid var(--line); border-radius:10px;
-                            font-size:14px; color:var(--fg); text-decoration:none; }
-  .stores a:hover { border-color:var(--amber); }
+  body { background:var(--bg); color:var(--fg); font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color:inherit; }
+
+  /* Шапка: баннер 3:1, сверху ровно в размер на любой ширине */
+  .hero { width:100%; aspect-ratio:3/1; max-height:420px; background:#000 url(hero.jpg) center/cover no-repeat; }
+
+  .head { max-width:960px; margin:-70px auto 0; padding:0 24px; display:flex; align-items:flex-end; gap:22px; }
+  .logo { width:140px; height:140px; border-radius:50%; background:#fff; object-fit:contain; padding:8px; border:5px solid #000; flex:none; }
+  .who { padding-bottom:10px; }
+  h1 { font-size:24px; letter-spacing:.1em; }
+  .bio { margin-top:6px; font-size:15px; }
+  .tag { margin-top:4px; color:var(--dim); font-size:13px; }
+  .tag .jp { color:var(--red); display:inline-block; white-space:nowrap; }
+  @media (max-width:620px) {
+    .head { flex-direction:column; align-items:center; text-align:center; margin-top:-20px; }
+    .logo { width:112px; height:112px; }
+  }
+  @media (max-width:520px) { .tag .sep { display:none; } .tag .jp { display:block; margin-top:2px; } }
+
+  main { max-width:960px; margin:40px auto 0; padding:0 24px; }
+  .prod { display:grid; grid-template-columns:1.25fr 1fr; gap:28px; align-items:center; padding:28px 0; border-top:1px solid var(--line); }
+  .prod.flip .shot { order:2; }
+  @media (max-width:720px) { .prod { grid-template-columns:1fr; } .prod.flip .shot { order:0; } }
+
+  .shot { aspect-ratio:16/9; border-radius:14px; position:relative; overflow:hidden; background:#0b0b0b; }
+
+  /* Kasi Cam: лента фото едет вбок; фото целиком, с рамками приложения */
+  .strip { position:absolute; inset:14px 0; display:flex; gap:12px; width:max-content; animation:scroll 60s linear infinite; }
+  .strip img { height:100%; width:auto; border-radius:4px; box-shadow:0 4px 14px #000a; }
+  .shot:hover .strip { animation-play-state:paused; }
+  @keyframes scroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+  /* Super Storm: плавная смена скриншотов, 5 кадров по 4 с */
+  .fade img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; animation:fade 20s infinite; }
+  .fade img:nth-child(1) { animation-delay:0s; }
+  .fade img:nth-child(2) { animation-delay:4s; }
+  .fade img:nth-child(3) { animation-delay:8s; }
+  .fade img:nth-child(4) { animation-delay:12s; }
+  .fade img:nth-child(5) { animation-delay:16s; }
+  @keyframes fade { 0% { opacity:0; } 4% { opacity:1; } 20% { opacity:1; } 24% { opacity:0; } 100% { opacity:0; } }
+
+  @media (prefers-reduced-motion:reduce) {
+    .strip { animation:none; }
+    .fade img { animation:none; }
+    .fade img:first-child { opacity:1; }
+  }
+
+  .label { font-size:11px; letter-spacing:.2em; color:var(--pink); }
+  h2 { font-size:28px; margin-top:6px; }
+  .desc { color:var(--dim); margin-top:8px; font-size:15px; line-height:1.5; }
+  .note { color:var(--dim); margin-top:4px; font-size:12px; }
+  .stores { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  .stores a, .stores span { padding:10px 18px; border:1px solid var(--line); border-radius:10px; font-size:14px; text-decoration:none; }
+  .stores a.main { background:var(--fg); color:#000; border-color:var(--fg); }
+  .stores a:not(.main):hover { border-color:var(--pink); }
   .stores span { color:var(--dim); border-style:dashed; }
-  footer { margin-top:48px; color:var(--dim); font-size:13px; }
-  footer a { color:var(--amber); text-decoration:none; }
+
+  .proto { border-top:1px solid var(--line); padding:28px 0; color:var(--dim); font-size:14px; }
+  .proto b { color:var(--fg); }
+
+  footer { border-top:1px solid var(--line); max-width:960px; margin:0 auto; padding:24px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; }
+  .social { display:flex; flex-wrap:wrap; gap:8px; }
+  .social a { padding:6px 12px; border:1px solid var(--line); border-radius:999px; text-decoration:none; font-size:12px; }
+  .social a:hover { border-color:var(--pink); }
+  .mail { color:var(--pink); text-decoration:none; font-size:13px; }
 </style>
 </head>
 <body>
-  <img class="logo" src="logo.png" alt="Vokasi Studio">
-  <h1>Vokasi Studio</h1>
-  <p class="tag"><span>Ink, pixels and bad ideas</span><span class="sep">｜</span><span class="jp">墨とピクセルとバカなアイデア</span></p>
+  <div class="hero" role="img" aria-label="Vokasi Studio"></div>
 
-  <div class="apps">
-    <div class="app">
-      <b>Kasi Cam</b><small>Retro film camera</small>
-      <div class="stores">
-        <a href="https://play.google.com/store/apps/details?id=com.vokasistudio.kasicam">Google Play</a>
-        <span>RuStore — soon</span>
-      </div>
-    </div>
-    <div class="app">
-      <b>SUPER STORM</b><small>Hardcore parkour</small>
-      <div class="stores">
-        <a href="https://play.google.com/store/apps/details?id=com.isakovstudio.superstorm">Google Play</a>
-        <a href="https://www.rustore.ru/catalog/app/com.isakovstudio.superstorm">RuStore</a>
-      </div>
+  <div class="head">
+    <img class="logo" src="logo.png" alt="Vokasi Studio logo">
+    <div class="who">
+      <h1>VOKASI STUDIO</h1>
+      <p class="bio">I make games &amp; apps. Sometimes I don't.</p>
+      <p class="tag">Ink, pixels and bad ideas <span class="sep">｜</span> <span class="jp">墨とピクセルとバカなアイデア</span></p>
     </div>
   </div>
 
-  <footer><a href="mailto:vokasi.studio@gmail.com">vokasi.studio@gmail.com</a></footer>
+  <main>
+    <section class="prod">
+      <div class="shot">
+        <div class="strip">
+          <!-- набор фото повторён дважды для бесшовной ленты -->
+          <img src="img/kasicam_23.jpg" alt="Photo in a Paint-style frame"><img src="img/kasicam_22.jpg" alt="Photo in a .bmp window frame"><img src="img/kasicam_07.jpg" alt="VHS-style street photo"><img src="img/kasicam_24.jpg" alt="Window view of the Peter and Paul Fortress"><img src="img/kasicam_05.jpg" alt="VCR tape filter"><img src="img/kasicam_19.jpg" alt="Museum visitor in front of a painting"><img src="img/kasicam_02.jpg" alt="Palace at dusk with date stamp"><img src="img/kasicam_28.jpg" alt="Palace hall with chandelier"><img src="img/kasicam_11.jpg" alt="Staircase with palms"><img src="img/kasicam_23.jpg" alt=""><img src="img/kasicam_22.jpg" alt=""><img src="img/kasicam_07.jpg" alt=""><img src="img/kasicam_24.jpg" alt=""><img src="img/kasicam_05.jpg" alt=""><img src="img/kasicam_19.jpg" alt=""><img src="img/kasicam_02.jpg" alt=""><img src="img/kasicam_28.jpg" alt=""><img src="img/kasicam_11.jpg" alt="">
+        </div>
+      </div>
+      <div>
+        <div class="label">NEW · APP</div>
+        <h2>Kasi Cam</h2>
+        <p class="desc">Retro camera for Android. Film, 2005 digicam, VHS, 200+ filters. Free, no subscriptions.</p>
+        <p class="note">All photos shot on Kasi Cam in St. Petersburg.</p>
+        <div class="stores">
+          <a class="main" href="https://play.google.com/store/apps/details?id=com.vokasistudio.kasicam">Google Play</a>
+          <span>RuStore — soon</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="prod flip">
+      <div class="shot fade">
+        <img src="img/superstorm_1.jpg" alt="SUPER STORM: T-rex in a lava level">
+        <img src="img/superstorm_4.jpg" alt="SUPER STORM: crane level at sunset">
+        <img src="img/superstorm_5.jpg" alt="SUPER STORM: ice level">
+        <img src="img/superstorm_2.jpg" alt="SUPER STORM: top-down view of the route">
+        <img src="img/superstorm_6.jpg" alt="SUPER STORM: ruined city rooftops">
+      </div>
+      <div>
+        <div class="label">GAME · 500K+</div>
+        <h2>SUPER STORM</h2>
+        <p class="desc">Hardcore first-person parkour through a ruined post-apocalyptic world. Dinosaurs included.</p>
+        <div class="stores">
+          <a class="main" href="https://play.google.com/store/apps/details?id=com.isakovstudio.superstorm">Google Play</a>
+          <a href="https://www.rustore.ru/catalog/app/com.isakovstudio.superstorm">RuStore</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="proto"><b>In the oven:</b> a cat platformer, a horror game and a few more bad ideas.</div>
+  </main>
+
+  <footer>
+    <nav class="social">
+      <a href="https://x.com/vokasi_studio">X</a>
+      <a href="https://www.youtube.com/@vokasi_studio">YouTube</a>
+      <a href="https://www.tiktok.com/@vokasi.studio">TikTok</a>
+      <a href="https://www.instagram.com/vokasi_studio">Instagram</a>
+      <a href="https://www.threads.net/@vokasi_studio">Threads</a>
+      <a href="https://t.me/vokasi_studio">Telegram</a>
+      <a href="https://vk.ru/vokasi_studio">VK</a>
+      <a href="https://www.reddit.com/user/vokasi_studio">Reddit</a>
+    </nav>
+    <a class="mail" href="mailto:vokasi.studio@gmail.com">vokasi.studio@gmail.com</a>
+  </footer>
 </body>
 </html>
